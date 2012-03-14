@@ -1,0 +1,1 @@
+Welcome to the swf-all wiki!
