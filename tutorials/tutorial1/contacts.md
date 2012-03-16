@@ -27,14 +27,14 @@ contacts. m2e takes care of configuring your project correctly.
 
 Under "src/main/java", Navigate to my.group.db.model package.
 
-[Sample.java](../show.html?code=tutorial1/contacts/src/main/java/my/group/db/model/Sample.java) file contains instructions on how to create models. You could
+[Sample.java](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/show.html?code=tutorial1/contacts/src/main/java/my/group/db/model/Sample.java) file contains instructions on how to create models. You could
 use this file as reference and delete it later.
 
-Let us create model [City](../show.html?code=tutorial1/contacts/src/main/java/my/group/db/model/City.java) with just one column called NAME.
+Let us create model [City](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/show.html?code=tutorial1/contacts/src/main/java/my/group/db/model/City.java) with just one column called NAME.
 
   * Note: The column_name , "NAME" is special. It is what you would see in autocomplete of cities in other models that store reference to the city. It is however, possible to change the column_name to be used for autocomplete by marking the model class with the @HAS_DESCRIPTION_COLUMN("SOME_COLUMN_NAME") annotation. 
 
-Let us now create model [Contact](../show.html?code=tutorial1/contacts/src/main/java/my/group/db/model/Contact.java) with 3 columns NAME , PHONE_NUMBER and
+Let us now create model [Contact](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/show.html?code=tutorial1/contacts/src/main/java/my/group/db/model/Contact.java) with 3 columns NAME , PHONE_NUMBER and
 CITY_ID.
 
 The relationship getters in both models link the 2 models from both sides.
@@ -51,7 +51,7 @@ root/root ( Default administrator user )
 
 You will see application menu as follows:
 
-![](../common/images/menu.png)
+![](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/menu.png)
 
 Under menu Manage, you will see entries for our new models Contact and City.
 
@@ -61,13 +61,13 @@ Click on Manage -> City,
 
 ### Creating a city
 
-Click on ![](../common/images/blank.png) to create new City. Enter name of a city in which one of your
+Click on ![](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/blank.png) to create new City. Enter name of a city in which one of your
 contacts recides and submit. The application would return to the list screen
 and show the city you just created in the list.
 
 ## Creating a Contact.
 
-As explained above Navigate to Manage -> Contacts , click of ![](../common/images/blank.png) to create
+As explained above Navigate to Manage -> Contacts , click of ![](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/blank.png) to create
 a new Contact.
 
 Enter the Name and PhoneNumber of your contact.
@@ -78,13 +78,13 @@ returns to the list screen and shows the contact you just created.
 
 ### Viewing , modifying , deleting or cloning a contact
 
-Click on ![](../common/images/show.png) to view details of a contact. 
+Click on ![](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/show.png) to view details of a contact. 
 
-Click on ![](../common/images/destroy.png) to destroy(delete) a contact. 
+Click on ![](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/destroy.png) to destroy(delete) a contact. 
 
-Click on ![](../common/images/edit.png) to edit details of a contact. 
+Click on ![](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/edit.png) to edit details of a contact. 
 
-Click on ![](../common/images/clone.png) to create another contact with the chosen contact as template.
+Click on ![](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/clone.png) to create another contact with the chosen contact as template.
 
 ### Viewing all contacts in a city.
 
