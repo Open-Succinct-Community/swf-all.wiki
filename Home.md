@@ -5,7 +5,7 @@ A web framework that allows web developers to develop simple applications withou
 
 ## Tutorials developing Succint applications.
 
-[Tutorial1](tutorials/tutorial1/contacts)
+[Tutorial1](contacts)
 <!-- 
 [Tutorial2](tutorials/tutorial2/rolebasedaccess)
 [Tutorial3](tutorials/tutorial3/participantbasedaccess) 
