@@ -19,21 +19,22 @@ Let's login as root and create *ADMIN* and *NORMAL* Roles (menu Manage->Role->![
 Lets create 2 users by name say _admin_ and _user_. (menu Manage->User->![][blank])
 
 Add user _admin_ to role *ADMIN* (menu Manage->UserRole->![][blank])
+
 Add user _user_ to role *NORMAL* 
 
-*NOTE* User of a _Succinct_ application can be assigned to one or more roles (e.g ADMIN,USER,SUPERVISOR etc...)
+*NOTE* Users of a _Succinct_ application can be assigned to one or more roles (e.g ADMIN,USER,SUPERVISOR etc...)
 
-### Understanding Succinct urls
+### Understanding _Succinct_ urls
 When you look at urls in a _Succinct_ application, its of the following form:
 http://..../:controller_name/:action_name/:optional_id 
 
-_Succinct_ Parses the request url and delegates to the appropriate controller whose class name is obtained by concatinating camelized(controller_name) and the literal "Controller". (e.g. UsersController for /users or /users/index , OrderLinesController for /order_lines/index etc...) .In case the controller class was not found, _Succinct_ delegates to a generic controller called _ModelController_ if the :controller_name from the path maps to a model according to the convention :controller_name = underscorized(pluralized(modelName)). e.g. _users_ = underscorized(pluralized(_User_)) , _order_lines_ = underscorized(pluralized(_OrderLine_)) 
+_Succinct_ Parses the request url and delegates to the appropriate controller whose class name is obtained by concatinating camelized(controller\_name) and the literal "Controller". (e.g. UsersController for /users or /users/index , OrderLinesController for /order\_lines/index etc...) .In case the controller class was not found, _Succinct_ delegates to a generic controller called _ModelController_ if the :controller\_name from the path maps to a model according to the convention :controller\_name = underscorized(pluralized(modelName)). e.g. _users_ = underscorized(pluralized(_User_)) , _order_lines_ = underscorized(pluralized(_OrderLine_)) 
 
-:action_name from the url is a method in a Controller class and the last :optional_id is the parameter passed to that method.
+:action\_name from the url is a method in a Controller class and the last :optional\_id is the parameter passed to that method.
 
 In ModelController, the following actions are supported.
 <table>
-  <thead><th><td>Action </td><td>Parameter</td><td>Purpose</td></th></thead>
+  <thead><tr><th>Action </th><th>Parameter</th><th>Purpose</th></tr></thead>
   <tbody>
        	<tr><td>blank         </td><td>   </td><td>Create a new record </td></tr>
        	<tr><td>clone         </td><td>:id</td><td>Create a new record by using the record with id=:id in the entity as a template</td></tr>
