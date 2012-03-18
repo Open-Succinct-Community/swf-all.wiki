@@ -52,24 +52,29 @@ Lets say, we want to ensure that only *ADMIN* users can manage _cities_ but not 
 
 We can create 2 role permission records:
 
-  Role=>ADMIN , Controller=>Cities, Action=>save  Allowed=>true _Allowed is default behavior, so this record is not really required._
+  Role=>ADMIN , Controller=>Cities, Action=>save  Allowed=>true _//Allowed is default behavior, so this record is not really required._
+
   Role=>NORMAL , Controller=>Cities, Action=>save  Allowed=>false
 
   Preventing "save" action prevents a ROLE from doing (blank,clone and edit actions) 
 
   As we want to disallow *NORMAL* users from deleting cities too, lets create one more role permission record: 
+  
   Role=>NORMAL , Controller=>Cities, Action=>destroy  Allowed=>false
 
 
 Q. What happens when user belongs to multiple ROLES?
+
 A. A user is allowed a particular action if there is atleast one role assigned to the user for which that action is allowed.
 
 
 Q. Does Succinct support wild cards for controller, action  or role while creating Role Permissions?
+
 A. Yes, If you leave any of the fields blank (it means all). 
 
 
 Q. What is this field Participation? 
+
 A. This is used in _Particiant based authorization_
 
 ## Participant based authorization. 
@@ -78,10 +83,10 @@ This is a little tricky concept to understand but once you 'get it' is obvious.
 ### Mail Application Example
 Lets take an example of a mail application. No one else should be able to see your mails and you should not be able to see others mail. 
 
-If you are implementing a mail application, you would probably have a column called owner_user_id (which is really a user_id) in your MAILS table, which would represent who can see a particular record in MAILS table (a mail). In _succinct_ lingo, OWNER_USER is a _Particpant in the model Mail_. 
+If you are implementing a mail application, you would probably have a column called owner\_user\_id (which is really a user\_id) in your MAILS table, which would represent who can see a particular record in MAILS table (a mail). In _succinct_ lingo, OWNER\_USER is a _Particpant in the model Mail_. 
 
 ### A Leave Application Example. 
-In an HR leave application, an employee would create a leave requisition, another employee (his boss) would need to approve it. To implement this application, in the LeaveRequisition model, you may have 2 columns "requestor_user_id" and "manager_user_id" both of which respectively are in _Succinct_ lingo, participants REQUESTOR_USER and MANAGER_USER. 
+In an HR leave application, an employee would create a leave requisition, another employee (his boss) would need to approve it. To implement this application, in the LeaveRequisition model, you may have 2 columns "requestor\_user\_id" and "manager\_user\_id" both of which respectively are in _Succinct_ lingo, participants REQUESTOR\_USER and MANAGER\_USER. 
 
 
 ### Understanding how permissions are managed by Participant. 
@@ -91,6 +96,7 @@ In an HR leave application, an employee would create a leave requisition, anothe
 *NOTE* It is clearly a Data specific privilege and not static privilege as in the case of ROLE. That is the key difference in the concept of participant and role. 
 
 Q. How does _Succinct_ know what column represents a participant? 
+
 A. Getters of reference ids to other models can be annotated using the @PARTICIPANT annotation. 
 
 
