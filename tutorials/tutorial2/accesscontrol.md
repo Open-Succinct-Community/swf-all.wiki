@@ -102,7 +102,7 @@ A. Getters of reference ids to other models can be annotated using the @PARTICIP
   [destroy]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/destroy.png "Destroy"
   [edit]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/edit.png "Edit"
   [show]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/images/show.png "Show"
-  [contacts]: wiki/contacts "Contacts"
+  [contacts]: contacts "Contacts"
 
 
 
