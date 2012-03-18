@@ -22,7 +22,7 @@ Add user _admin_ to role *ADMIN* (menu Manage->UserRole->![][blank])
 
 Add user _user_ to role *NORMAL* 
 
-*NOTE* Users of a _Succinct_ application can be assigned to one or more roles (e.g ADMIN,USER,SUPERVISOR etc...)
+**NOTE** Users of a _Succinct_ application can be assigned to one or more roles (e.g ADMIN,USER,SUPERVISOR etc...)
 
 ### Understanding _Succinct_ urls
 When you look at urls in a _Succinct_ application, its of the following form:
@@ -93,7 +93,7 @@ In an HR leave application, an employee would create a leave requisition, anothe
 1. A user has to be a participant in a transaction to be able to access a record. 
 2. When there are multiple participants in a transaction, which participant can do what action is controllable in _Succinct_ similar to the permissions granted to roles.  (For e.g. REQUESTOR_USER of a LeaveRequisition  cannot approve a leave while a MANAGER_USER on a LeaveApplication can approve only that leave). 
 
-*NOTE* It is clearly a Data specific privilege and not static privilege as in the case of ROLE. That is the key difference in the concept of participant and role. 
+**NOTE** It is clearly a Data specific privilege and not static privilege as in the case of ROLE. That is the key difference in the concept of participant and role. 
 
 Q. How does _Succinct_ know what column represents a participant? 
 
