@@ -14,7 +14,7 @@ Before you start you need to have the following:
 Run the following command to create the application folder
 
 mvn archetype:generate -DarchetypeGroupId=com.github.venkatramanm.swf-all
--DarchetypeArtifactId=swf-archetype -DarchetypeVersion=1.1.3
+-DarchetypeArtifactId=swf-archetype -DarchetypeVersion=1.1.4
 -DgroupId=my.group -DartifactId=contacts -Dversion=1.0-SNAPSHOT
 
 A folder called contacts is created in the directory where you ran the last
