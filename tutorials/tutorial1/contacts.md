@@ -27,10 +27,10 @@ contacts. m2e takes care of configuring your project correctly.
 
 Under "src/main/java", Navigate to my.group.db.model package.
 
-[Sample.java](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/tutorial1/contacts/src/main/java/my/group/db/model/Sample.java) file contains instructions on how to create models. You could
+[Sample.java](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/java/my/group/db/model/Sample.java) file contains instructions on how to create models. You could
 use this file as reference and delete it later.
 
-Let us create model [City](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/tutorial1/contacts/src/main/java/my/group/db/model/City.java) with just one column called NAME.
+Let us create model [City](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/java/my/group/db/model/City.java) with just one column called NAME.
 
 ```java
 package my.group.db.model;
@@ -49,7 +49,7 @@ public interface City extends Model{
 
   * Note: The column_name , "NAME" is special. It is what you would see in autocomplete of cities in other models that store reference to the city. It is however, possible to change the column_name to be used for autocomplete by marking the model class with the @HAS_DESCRIPTION_COLUMN("SOME_COLUMN_NAME") annotation. 
 
-Let us now create model [Contact](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/tutorial1/contacts/src/main/java/my/group/db/model/Contact.java) with 3 columns NAME , PHONE_NUMBER and CITY_ID.
+Let us now create model [Contact](https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/java/my/group/db/model/Contact.java) with 3 columns NAME , PHONE_NUMBER and CITY_ID.
 
 ```java
 package my.group.db.model;
