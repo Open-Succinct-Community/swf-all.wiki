@@ -65,7 +65,7 @@ The following annotations are available to be used on models.
 <tr><th>Annotation</th><th>Purpose</th></tr>
 <tr><td>@HAS_DESCRIPTION_COLUMN(COLUMN_NAME)</td><td>To indicate if the description column in a model is some thing other than "NAME". It is used by Succinct to decide what description to show while autocompleting a reference to this model in another model.</td></tr>
 <tr><td>@CONFIGURATION</td><td>To indicate if a model stores configuration data for an application. Models marked so are assumed to change less frequently and are cached at a JVM level.</td>
-<tr><td>@TRANSACTION</td><td>To indicate if a model stores transaction data for an application. Models marked so are assumed to change  frequently and are not cached beyond a Transaction. This is the default behaviour.</td>
+<tr><td>@TRANSACTION</td><td>To indicate if a model stores transaction data for an application. Models marked so are assumed to change  frequently and are not cached beyond a Transaction. Models by default are understood as transaction data.</td>
 </table>
 
 
