@@ -4,9 +4,9 @@ In _Succinct_ applications the following naming conventions are followed. While 
 1. Table names are underscored plural forms. (e.g. USERS, CITIES, ORDER\_HEADERS, LEAVE\_REQUESTS etc...)
 * Model Class names are Camelcased singular forms (e.g. User, City, OrderHeader, LeaveRequest etc...)
         
-        * column_getter name = "get" + camelize(column_name) 
-        * column_setter name = "set" + camelize(column_name)
+        column_getter name = "get" + camelize(column_name) 
+        column_setter name = "set" + camelize(column_name)
         
 * Controller Class names are Camelcased plural form concatenated with "Controller" literal.(e.g *Users*Controller, *Cities*Controller, *LeaveRequests*Controller, etc...) 
-* Request urls are of the form **http://.../\[controller\_path\_element/\[action\_path\_element/\[parameter\_path\_element\]\]\]** where \[enclosed things\] indicates them being optional. 
+* Request urls are of the form **http://some stuff/\[controller\_path\_element/\[action\_path\_element/\[parameter\_path\_element\]\]\]** where \[enclosed things\] indicates them being optional. 
 
