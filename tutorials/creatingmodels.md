@@ -1,6 +1,6 @@
 #Creating Models (a.k.a. Entities) for your _Succint_ application
 
-In _Succint_ you can create your models as simple java interfaces that extend the "Model" interface and declare Getter and setter methods for each column you need, in your model. See [conventions](wiki/conventions). _Succinct_ supports the following return types for your column getters:
+In _Succint_ you can create your models as simple java interfaces that extend the "Model" interface and declare Getter and setter methods for each column you need, in your model. See [conventions][conventions]. _Succinct_ supports the following return types for your column getters:
 
 * boolean 
 * byte
@@ -94,4 +94,4 @@ The following annotations are available to be used on relationship getter.
 _Succinct_ creates/alter tables by reflecting into models declared in packages listed under the property *swf.model.package.root* in src/main/resources/config/swf.properies [e.g][swf_properties] at application deployment according to the usual [conventions][conventions].
 
   [swf_properties]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/resources/config/swf.properties 
-  [conventions]: wiki/conventions 
+  [conventions]: conventions 

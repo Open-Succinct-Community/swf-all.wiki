@@ -1,5 +1,5 @@
 # Extending Models.
-In the chapter, [Creating Models](wiki/creatingmodels) we have seen how to create models as interfaces that extend the Model interface. 
+In the chapter, [Creating Models](creatingmodels) we have seen how to create models as interfaces that extend the Model interface. 
 
 _Succint_ however also allows you to extend an existing model to create new model.
 
@@ -28,5 +28,5 @@ _Succint_ provides only basic attributes (name and password) in its user model. 
 
 
   [swf_properties]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/resources/config/swf.properties 
-  [conventions]: wiki/conventions 
+  [conventions]: conventions 
   
