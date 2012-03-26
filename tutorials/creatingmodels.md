@@ -35,15 +35,15 @@ _Succint_ addresses several common concerns such as defaulting, validations etc.
 The following annotations are available to be used on column getters.
 <table>
 <tr><th>Annotation</th><th>Purpose</th></tr>
-<tr><td>@COLUMN\_NAME</td><td>To alter framework defaults while creating table</td></tr>
-<tr><td>@COLUMN\_SIZE</td><td>To alter framework defaults while creating table</td></tr>
-<tr><td>@DATA\_TYPE</td><td>To alter framework defaults while creating table</td></tr>
-<tr><td>@DECIMAL\_DIGITS</td><td>To alter framework defaults while creating table</td></tr>
+<tr><td>@COLUMN_NAME</td><td>To alter framework defaults while creating table</td></tr>
+<tr><td>@COLUMN_SIZE</td><td>To alter framework defaults while creating table</td></tr>
+<tr><td>@DATA_TYPE</td><td>To alter framework defaults while creating table</td></tr>
+<tr><td>@DECIMAL_DIGITS</td><td>To alter framework defaults while creating table</td></tr>
 <tr><td>@IS_AUTOINCREMENT</td><td>To indicate if the column is auto generated. Used by Succinct internally for id column.</td></tr>
-<tr><td>@IS\_NULLABLE</td><td>To indicate if the column is nullable. columns with getters having primitive return types are implicity assumed IS\_NULLABLE(false)</td></tr>
+<tr><td>@IS_NULLABLE</td><td>To indicate if the column is nullable. columns with getters having primitive return types are implicity assumed IS_NULLABLE(false)</td></tr>
 
 <tr><td>@COLUMN_DEF(StandardDefault.*)</td><td>For defaulting values while creating a new record</td></tr>
-<tr><td>@IS\_VIRTUAL</td><td>To indicate if the column must not be persisted in DB and is only a computed column. For such computed columns, you would need to put in an Impl Class in the same package that extends ModelImpl or one of its subclasses and have the logic put in there. You may also want to declare any local variables to store such values to prevent recompution on each call.</td></tr>
+<tr><td>@IS_VIRTUAL</td><td>To indicate if the column must not be persisted in DB and is only a computed column. For such computed columns, you would need to put in an Impl Class in the same package that extends ModelImpl or one of its subclasses and have the logic put in there. You may also want to declare any local variables to store such values to prevent recompution on each call.</td></tr>
 <tr><td>@PASSWORD</td><td>To indicate if the column is a password field and must be shown in ui as \*\*\*\*\*.</td></tr>
 <tr><td>@HIDDEN</td><td>To hide this column in the UI. e.g. LOCK_ID column </td></tr>
 <tr><td>@PROTECTED</td><td>To indicate that this column can be shown to users but must not be allowed editing its values. e.g. CREATED_AT timestamp that is internally managed.</td></tr>
@@ -63,7 +63,7 @@ The following annotations are available to be used on column getters.
 The following annotations are available to be used on models.
 <table>
 <tr><th>Annotation</th><th>Purpose</th></tr>
-<tr><td>@HAS\_DESCRIPTION\_COLUMN(COLUMN\_NAME)</td><td>To indicate if the description column in a model is some thing other than "NAME". It is used by Succinct to decide what description to show while autocompleting a reference to this model in another model.</td></tr>
+<tr><td>@HAS_DESCRIPTION_COLUMN(COLUMN_NAME)</td><td>To indicate if the description column in a model is some thing other than "NAME". It is used by Succinct to decide what description to show while autocompleting a reference to this model in another model.</td></tr>
 <tr><td>@CONFIGURATION</td><td>To indicate if a model stores configuration data for an application. Models marked so are assumed to change less frequently and are cached at a JVM level.</td>
 <tr><td>@TRANSACTION</td><td>To indicate if a model stores transaction data for an application. Models marked so are assumed to change  frequently and are not cached beyond a Transaction. This is the default behaviour.</td>
 </table>
@@ -74,7 +74,7 @@ The following annotations are available to be used on relationship getter.
 
 <table>
 <tr><th>Annotation</th><th>Purpose</th></tr>
-<tr><td>@CONNECTED_VIA("COLUMN\_NAME")</td><td>Usable on related children getters, if the child has multiple references to the same parent. e.g. in a TransportOrder model, we may have columns origin\_city\_id and destination\_city\_id. If we wanted to have child relationships defined in city as getOutgoingOrders and getIncomingOrders, we could use this annotation with column\_name as ORIGIN\_CITY\_ID and DESTINATION\_CITY\_ID respectively. </td></tr>
+<tr><td>@CONNECTED_VIA("COLUMN_NAME")</td><td>Usable on related children getters, if the child has multiple references to the same parent. e.g. in a TransportOrder model, we may have columns origin_city_id and destination_city_id. If we wanted to have child relationships defined in city as getOutgoingOrders and getIncomingOrders, we could use this annotation with column_name as ORIGIN_CITY_ID and DESTINATION_CITY_ID respectively. </td></tr>
 </table>
 
 # Creating tables for your models.
