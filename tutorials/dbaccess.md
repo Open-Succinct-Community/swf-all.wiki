@@ -1,4 +1,4 @@
-## Performing CRUD operations on model *M* 
+# Performing CRUD operations on model *M* 
 ### Create a new record 
   M m = Database.getInstance().getTable(M.class).newRecord();
   //Call some setters on m.
