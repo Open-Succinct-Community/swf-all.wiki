@@ -8,14 +8,14 @@ In _Succint_ you can create your models as simple java interfaces that extend th
 
 When a model stores reference to a parent model say Blah then in addition to the usual methods, 
 
-        public int getBlahId()
-        public void setBlahId(int blahId)
+    public int getBlahId()
+    public void setBlahId(int blahId)
 
-the following additional method 
+    //The following additional method can be defined to establish 
+    //parental relationship from the model to its parent Blah. 
+    public Blah getBlah()
 
-        public Blah getBlah()
 
-can be defined to establish the parental relationship from the model to its parent Blah. 
 
 
 ## Relationship getter to child.
