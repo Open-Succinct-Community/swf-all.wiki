@@ -5,7 +5,7 @@ All requests reaching a _Succinct_ application are intercepted by a Router that 
 ## Controller identification
 Make sure you understand the [Conventions](conventions) followed in _Succinct_ before reading further.
 
-In identifying the controller, the router splits request\_url\_path into into an array of path elements and tries to find controller\_path\_element as the last element that corresponds to a controller class with name = camelized(path element) + "Controller" (e.g UsersController for _/users/..._) in one of the comma separated packages listed under the property *swf.controller.package.root* in src/main/resources/config/swf.properies [e.g.][swf_properties]. 
+In identifying the controller, the router splits request\_url\_path into into an array of path elements and tries to find controller\_path\_element as the last element that corresponds to a controller class with name = camelized(path element) + "Controller" (e.g UsersController for _/users/..._) in one of the comma separated packages listed under the property *swf.controller.package.root* in [src/main/resources/config/swf.properies][swf_properties]. 
 
 Once the controller\_path\_element is identified, the path element next to it is identified as the action\_path\_element. And the path element next to the action\_path\_element is identified as parameter\_path\_element. 
 
