@@ -21,6 +21,7 @@ _Succinct_ creates/alter tables by reflecting into models declared in packages l
 _Succint_ provides only basic attributes (name and password) in its user model. As an application developer, you may want to store more attributes against your user model like email,phone number, etc... To support these needs, you will need to define another "User" model under your own package and extend com.venky.swf.db.model.User. Add whatever additional getter/setters you need. At deployment, the USERS Table be altered to have all the columns you need. 
 
 **NOTES** 
+
 * Why the user table got altered is because, you extended the User model but also retained the name User, although in a different package. According to _Succint_ conventions, the table that would correspond to your model is also USERS! hence it would alter the existing USER table.
 * If you alter the user table, it is generally a good idea to override the getUserClass() method in AppController, to return Your User.class. This ensures that when user record is read by base controller during login, etc, the correct User object is loaded in cache/session and not the Framework object.
 
