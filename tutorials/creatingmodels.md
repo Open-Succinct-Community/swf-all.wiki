@@ -2,24 +2,11 @@
 
 In _Succint_ you can create your models as simple java interfaces that extend the "Model" interface and declare Getter and setter methods for each column you need, in your model. See [conventions][conventions]. _Succinct_ supports the following return types for your column getters:
 
-        boolean 
-        byte
-        short 
-        int 
-        long 
-        float
-        double
-        BigDecimal 
-        java.sql.Date
-        java.sql.Timestamp
-        java.sql.Time 
-        String. 
-        InputStream 
-        Reader
+        boolean byte short int long float double BigDecimal java.sql.Date java.sql.Timestamp java.sql.Time String.  InputStream Reader
 
 ## Relationship getter to parent.
 
-If a model stores reference to a parent model say Blah then in addition to the usual methods, 
+When a model stores reference to a parent model say Blah then in addition to the usual methods, 
 
         public int getBlahId()
         public void setBlahId(int blahId)
