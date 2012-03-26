@@ -11,8 +11,8 @@
 
 ### Reading multiple records for a where clause. 
     Select selectQuery = new Select().from(M.class)
-                        .where(new Expression("COLUMN_NAME",Operator.EQ, new BindVariable(column\_value)))
-                        .and(new Expression("ANOTHER\_COLUMN\_NAME",Operator.GT, new BindVariable(another\_column\_value)));
+                        .where(new Expression("COLUMN_NAME",Operator.EQ, new BindVariable(column_value)))
+                        .and(new Expression("ANOTHER_COLUMN_NAME",Operator.GT, new BindVariable(another_column_value)));
 
     List&lt;M&gt; col = selectQuery.execute(M.class);
 
