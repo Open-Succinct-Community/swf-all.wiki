@@ -14,7 +14,7 @@ _Succint_ however also allows you to extend an existing model to create new mode
 **NOTE** A Subtle point though is that a model can extend atmost one Model. It is perfectly legal java code for an Interface to extend multple interfaces, however for _Succinct_ models that extend multiple interfaces, only one of them can be a model.
 
 ## Consequences of Entity Extension.
-_Succinct_ creates/alter tables by reflecting into models declared in packages listed under the property *swf.model.package.root* in src/main/resources/config/swf.properies [See e.g][swf_properties] at application deployment according to the usual [conventions][conventions]. When a new model is created by extending an existing model, a new table would be created on deployment with columns listed in the original and new model according to the same conventions. 
+_Succinct_ creates/alter tables by reflecting into models declared in packages listed under the property *swf.model.package.root* in [src/main/resources/config/swf.properies][swf_properties] at application deployment according to the usual [conventions][conventions]. When a new model is created by extending an existing model, a new table would be created on deployment with columns listed in the original and new model according to the same conventions. 
 
 
 ## Extending the user model.

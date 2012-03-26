@@ -78,7 +78,7 @@ The following annotations are available to be used on relationship getter.
 </table>
 
 # Creating tables for your models.
-_Succinct_ creates/alter tables by reflecting into models declared in packages listed under the property *swf.model.package.root* in src/main/resources/config/swf.properies [See e.g][swf_properties] at application deployment according to the usual [conventions][conventions].
+_Succinct_ creates/alter tables by reflecting into models declared in packages listed under the property *swf.model.package.root* in [src/main/resources/config/swf.properies][swf_properties] at application deployment according to the usual [conventions][conventions].
 
   [swf_properties]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/resources/config/swf.properties 
   [conventions]: conventions 
