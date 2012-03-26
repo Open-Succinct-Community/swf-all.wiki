@@ -3,15 +3,13 @@ In the chapter, [Creating Models](creatingmodels) we have seen how to create mod
 
 _Succint_ however also allows you to extend an existing model to create new model.
 
-``
-If 
+    If 
         (X is a model) 
-and 
+    and 
         (Y extends X) 
-then 
+    then 
         Y is a model.
         
-``
 
 **NOTE** A Subtle point though is that a model can extend atmost one Model. It is perfectly legal java code for an Interface to extend multple interfaces, however for _Succinct_ models that extend multiple interfaces, only one of them can be a model.
 
