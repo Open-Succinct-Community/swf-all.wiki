@@ -56,7 +56,7 @@ The following annotations are available to be used on column getters.
 <tr><td>@Enumeration("comma separated values")</td> <td>To validate if the column value is one the enumerated values</td></tr>
 <tr><td>@ExactLength(integer)</td> <td>To validate if the column value is of length specified</td></tr>
 <tr><td>@MaxLength(integer)</td> <td>To validate if the column value if of shorter length than the one specified</td></tr>
-<tr><td>@RegEx("regex pattern")</td><td>To validate if a column value matches a regular expression.e.g @RegEx("\[A-z|0-9\]+@\[A-z|0-9\]+\[.\]\[A-z\]+") may be used to validate  an email id simplistically</td></tr>
+<tr><td>@RegEx("regex pattern")</td><td>To validate if a column value matches a regular expression.e.g @RegEx("[A-z|0-9]+@[A-z|0-9]+[.][A-z]+") may be used to validate  an email id simplistically</td></tr>
 </table>
 
 ### Model Annotations 
