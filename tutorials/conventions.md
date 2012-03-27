@@ -7,6 +7,6 @@ In _Succinct_ applications the following naming conventions are followed. While 
         column_getter name = "get" + camelize(column_name) 
         column_setter name = "set" + camelize(column_name)
         
-* Controller Class names are Camelcased plural form concatenated with "Controller" literal.(e.g *Users*Controller, *Cities*Controller, *LeaveRequests*Controller, etc...) 
+* Controller Class names are Camelcased plural form concatenated with "Controller" literal.(e.g _Users_Controller, _Cities_Controller, _LeaveRequests_Controller, etc...) 
 * Request urls are of the form **http://.../controller\_path\_element/action\_path\_element/parameter\_path\_element** where each of the path_elements mentioned are optional. 
 
