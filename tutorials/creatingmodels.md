@@ -29,7 +29,7 @@ and also ensure that parental relationship from Blah is established with the cur
 
 
 ## Annotations
-_Succint_ addresses several common concerns such as defaulting, validations etc... if Model interfaces, column getters and relationship getters are Annotated appropriately.
+_Succint_ provides several annotations out of the box to be used on models, column getters and relationship getters. These annotations are processed at runtime to address common concerns such as defaulting, validations, security etc...
 
 ### Column Getter Annotations. 
 The following annotations are available to be used on column getters.
