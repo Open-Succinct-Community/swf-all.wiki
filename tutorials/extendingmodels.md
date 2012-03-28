@@ -28,7 +28,7 @@ When Proxy classes are created in _Succint_ using ModelImpl.getProxy method, the
 2. XImpl in same package as X
 3. ModelImpl 
 
-*Note of caution* the Impl classes need to be in the same package that contains the model interface they are implementing. It is generally a good idea to write Implementations only for model intefaces you create. Creating Impls for framework models or plugin models can cause unintendend behaviour unless you are "**abolutely sure**" that your Impl class extends the only existing Impl class for that model. If you need to customize behavior in a plugin or framework model, you must only use extension points they may expose. For e.g. the base User model, exposes the extension point "user.authenticate" to implement custom authentication logic.
+**Note of caution:** The Impl classes need to be in the same package that contains the model interface they are implementing. It is generally a good idea to write Implementations only for model intefaces you create. Creating Impls for framework models or plugin models can cause unintendend behaviour unless you are "**absolutely sure**" that your Impl class extends the only existing Impl class for that model. If you need to customize behavior in a plugin or framework model, you must only use extension points they may expose. For e.g. the base User model, exposes the extension point "user.authenticate" to implement custom authentication logic.
 
 
 ## Extending the user model.

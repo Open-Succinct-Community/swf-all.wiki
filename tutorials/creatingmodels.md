@@ -48,7 +48,7 @@ The following annotations are available to be used on column getters.
 <tr><td>@PASSWORD</td><td>To indicate if the column is a password field and must be shown in ui as *****.</td></tr>
 <tr><td>@HIDDEN</td><td>To hide this column in the UI. e.g. LOCK_ID column </td></tr>
 <tr><td>@PROTECTED</td><td>To indicate that this column can be shown to users but must not be allowed editing its values. e.g. CREATED_AT timestamp that is internally managed.</td></tr>
-<tr><td>@CONTENT_TYPE(MimeType.*)</td><td>Used to indicate type of objects stored in blob/clob columns whose getters are InputStream or Reader</td></tr>
+<tr><td>@CONTENT_TYPE(MimeType.*)</td><td>Used to indicate type of objects stored in blob/clob columns whose getters return InputStream or Reader</td></tr>
 
 
 <tr><td>@PARTICIPANT</td><td>To indicate if the column represents a particpant in a transactional entity. It is used for security purposes</td></tr>
@@ -65,7 +65,7 @@ The following annotations are available to be used on models.
 <table>
 <tr><th>Annotation</th><th>Purpose</th></tr>
 <tr><td>@HAS_DESCRIPTION_COLUMN(COLUMN_NAME)</td><td>To indicate if the description column in a model is some thing other than "NAME". It is used by Succinct to decide what description to show while autocompleting a reference to this model in another model.</td></tr>
-<tr><td>@IS\_VIRTUAL</td><td>Extended models ([Click here to learn about extending models.](extendingmodels.md)) may be marked IS\_VIRTUAL to provide alternate views to the same model.</td></tr>
+<tr><td>@IS_VIRTUAL</td><td>Extended models ([Click here to learn about extending models.](extendingmodels.md)) may be marked IS_VIRTUAL to provide alternate views to the same model.</td></tr>
 <tr><td>@CONFIGURATION</td><td>To indicate if a model stores configuration data for an application. Models marked so are assumed to change less frequently and are cached at a JVM level.</td>
 <tr><td>@TRANSACTION</td><td>To indicate if a model stores transaction data for an application. Models marked so are assumed to change  frequently and are not cached beyond a Transaction. Models by default are understood as transaction data.</td>
 </table>
@@ -88,7 +88,7 @@ Based on the model classes available in the application, _Succint_ automatically
         
 
 # Where are models implemented? 
-_Succinct_ uses the concept of dynamic proxies to implement Model interfaces. Generic InvocationHandler ModelImpl, is provided out of the box which keeps a reference to the dbRecord (an instance of the class Record that is _Succinct's_ representation of a database record) it is proxying and implements these features.
+_Succinct_ uses the concept of dynamic proxies to implement Model interfaces. Generic InvocationHandler ModelImpl, provided out of the box keeps a reference to the dbRecord (an instance of the class Record that is _Succinct's_ representation of a database record) it is proxying and implements these features.
 
 1. column\_getters, column\_setters
 *  relationship\_getters. 
