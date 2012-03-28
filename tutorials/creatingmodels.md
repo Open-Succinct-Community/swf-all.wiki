@@ -45,7 +45,7 @@ The following annotations are available to be used on column getters.
 
 <tr><td>@COLUMN_DEF(StandardDefault.*)</td><td>For defaulting values while creating a new record</td></tr>
 <tr><td>@IS_VIRTUAL</td><td>To indicate if the column must not be persisted in DB and is only a computed column. For such computed columns, you would need to put in an Impl Class in the same package that extends ModelImpl or one of its subclasses and have the logic put in there. You may also want to declare any local variables to store such values to prevent recompution on each call.</td></tr>
-<tr><td>@PASSWORD</td><td>To indicate if the column is a password field and must be shown in ui as \*\*\*\*\*.</td></tr>
+<tr><td>@PASSWORD</td><td>To indicate if the column is a password field and must be shown in ui as *****.</td></tr>
 <tr><td>@HIDDEN</td><td>To hide this column in the UI. e.g. LOCK_ID column </td></tr>
 <tr><td>@PROTECTED</td><td>To indicate that this column can be shown to users but must not be allowed editing its values. e.g. CREATED_AT timestamp that is internally managed.</td></tr>
 <tr><td>@CONTENT_TYPE(MimeType.*)</td><td>Used to indicate type of objects stored in blob/clob columns whose getters are InputStream or Reader</td></tr>
