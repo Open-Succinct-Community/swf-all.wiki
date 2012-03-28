@@ -4,6 +4,7 @@ In _Succint_ you can create your models as simple java interfaces that extend th
 
     boolean byte short int long float double BigDecimal java.sql.Date java.sql.Timestamp java.sql.Time String.  InputStream Reader
 
+ 
 ## Relationship getter to parent.
 
 When a model stores reference to a parent model say Blah then in addition to the usual methods, 
@@ -64,6 +65,7 @@ The following annotations are available to be used on models.
 <table>
 <tr><th>Annotation</th><th>Purpose</th></tr>
 <tr><td>@HAS_DESCRIPTION_COLUMN(COLUMN_NAME)</td><td>To indicate if the description column in a model is some thing other than "NAME". It is used by Succinct to decide what description to show while autocompleting a reference to this model in another model.</td></tr>
+<tr><td>@IS\_VIRTUAL</td><td>Extended models ([Click here to learn about extending models.](extendingmodels.md)) may be marked IS\_VIRTUAL to provide alternate views to the same model.</td></tr>
 <tr><td>@CONFIGURATION</td><td>To indicate if a model stores configuration data for an application. Models marked so are assumed to change less frequently and are cached at a JVM level.</td>
 <tr><td>@TRANSACTION</td><td>To indicate if a model stores transaction data for an application. Models marked so are assumed to change  frequently and are not cached beyond a Transaction. Models by default are understood as transaction data.</td>
 </table>
@@ -80,5 +82,72 @@ The following annotations are available to be used on relationship getter.
 # Creating tables for your models.
 _Succinct_ creates/alter tables by reflecting into models declared in packages listed under the property *swf.model.package.root* in [src/main/resources/config/swf.properies][swf_properties] at application deployment according to the usual [conventions][conventions].
 
+
+# Visibility of models in the UI. 
+Based on the model classes available in the application, _Succint_ automatically adds a menu item to manage each of these models. The default model views show fields in the order in which they are declared in the model.
+        
+
+# Where are models implemented? 
+_Succinct_ uses the concept of dynamic proxies to implement Model interfaces. Generic InvocationHandler ModelImpl, is provided out of the box which keeps a reference to the dbRecord (an instance of the class Record that is _Succinct's_ representation of a database record) it is proxying and implements these features.
+
+1. column\_getters, column\_setters
+*  relationship\_getters. 
+*  caching of configuration data at JVM Level. 
+*  caching of transaction data at database Transaction level.
+
+Proxy classes are instantiated in _Succint_ using the static factory method getProxy, on ModelImpl as follows:
+        
+        model.package.M m  = ModelImpl.getProxy(model.package.M.class, dbRecord); 
+
+Based on the model class M.class, This method first checks if there is 
+a class model.package.MImpl such that, 
+
+        ModelImpl.class.isAssignableFrom(model.package.MImpl.class);
+
+If there exists such MImpl, then it is used for proxying objects for model M else
+the ModelImpl class itself (or one of its subclasses in case of 
+[extendedmodels](extendingmodels) ) is used. 
+
+
+## Implementing Virtual fields. 
+Field getters marked @IS\_VIRTUAL, are not backed by db columns and would therefore require such getters to be implemented within the application. 
+
+Lets see an example from a bug tracking application on how we could implement a virtual column called age on the "Bug" model. 
+
+
+
+```java
+public interface Bug extends Model { 
+        @IS_VIRTUAL
+        @PROTECTED
+        public int getAgeInDays();
+}
+```
+```java
+import java.sql.Date;
+
+import com.venky.core.date.DateUtils;
+import com.venky.swf.db.table.Record;
+
+public class BugImpl extends ModelImpl<Bug> {  //Note you don't have to implement Bug as the methods on Bug are invoked via Reflection on this Invocation handler.
+        public BugImpl(Class<Bug> bugClass, Record record){ // This needed so that any extended model of Bug could also use the same implementation.
+                super(bugClass,record);
+        }
+
+        //A system managed timestamp column, "created_at" is available on every Succinct model, we would use it to compute the age of a bug.
+        public int getAgeInDays(){
+                Bug bug = getProxy();
+                return DateUtils.compareToMinutes(new Date(System.currentTimeMillis()) , bug.getCreatedAt()) / (60 * 24) ;
+        }
+
+}
+```
+
+Thats it! Now you should start seeing this computed column in the UI.
+
+
+
+
   [swf_properties]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/resources/config/swf.properties 
   [conventions]: conventions 
+  
