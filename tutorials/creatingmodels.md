@@ -44,7 +44,7 @@ The following annotations are available to be used on column getters.
 <tr><td>@IS_NULLABLE</td><td>To indicate if the column is nullable. columns with getters having primitive return types are implicity assumed IS_NULLABLE(false)</td></tr>
 
 <tr><td>@COLUMN_DEF(StandardDefault.*)</td><td>For defaulting values while creating a new record</td></tr>
-<tr><td>@IS_VIRTUAL</td><td>To indicate if the column must not be persisted in DB and is only a computed column. For such computed columns, you would need to put in an Impl Class in the same package that extends ModelImpl or one of its subclasses and have the logic put in there. You may also want to declare any local variables to store such values to prevent recompution on each call.</td></tr>
+<tr><td>@IS_VIRTUAL</td><td>To indicate if the column must not be persisted in DB and is only a computed column. For such computed columns, you would need to put in an Impl Class in the same package that extends ModelInvocationHandler or one of its subclasses and have the logic put in there. You may also want to declare any local variables to store such values to prevent recompution on each call.</td></tr>
 <tr><td>@PASSWORD</td><td>To indicate if the column is a password field and must be shown in ui as *****.</td></tr>
 <tr><td>@HIDDEN</td><td>To hide this column in the UI. e.g. LOCK_ID column </td></tr>
 <tr><td>@PROTECTED</td><td>To indicate that this column can be shown to users but must not be allowed editing its values. e.g. CREATED_AT timestamp that is internally managed.</td></tr>
@@ -88,25 +88,20 @@ Based on the model classes available in the application, _Succint_ automatically
         
 
 # Where are models implemented? 
-_Succinct_ uses the concept of dynamic proxies to implement Model interfaces. Generic InvocationHandler ModelImpl, provided out of the box keeps a reference to the dbRecord (an instance of the class Record that is _Succinct's_ representation of a database record) it is proxying and implements these features.
+_Succinct_ uses the concept of dynamic proxies to implement Model interfaces. Generic InvocationHandler ModelInvocationHandler, provided out of the box keeps a reference to the dbRecord (an instance of the class Record that is _Succinct's_ representation of a database record) it is proxying and implements these features.
 
 1. column\_getters, column\_setters
 *  relationship\_getters. 
 *  caching of configuration data at JVM Level. 
 *  caching of transaction data at database Transaction level.
 
-Proxy classes are instantiated in _Succint_ using the static factory method getProxy, on ModelImpl as follows:
+Proxy classes are instantiated in _Succint_ using the static method getProxy, on ModelInvocationHandler as follows:
         
-        model.package.M m  = ModelImpl.getProxy(model.package.M.class, dbRecord); 
+        model.package.M m  = ModelInvocationHandler.getProxy(model.package.M.class, dbRecord); 
 
-Based on the model class M.class, This method first checks if there is 
-a class model.package.MImpl such that, 
+The above method creates an instance of ModelInvocationHandler that would handle all method invocations on m. For methods other than getters,setters or relationship getters, ModelInvocationHandler tries to complete the invocation by calling into an instance of model.package.MImpl (if it exists). 
 
-        ModelImpl.class.isAssignableFrom(model.package.MImpl.class);
-
-If there exists such MImpl, then it is used for proxying objects for model M else
-the ModelImpl class itself (or one of its subclasses in case of 
-[extendedmodels](extendingmodels) ) is used. 
+MImpl is expected to either extend ModelImpl, ModelInvocationHandler or have a constructor that takes a **model.package.M** as a parameter. It is recommended to extend ModelImpl (a convenience subclass of ModelInvocationHandler) to avoid implementing *.equals* and other utility methods. 
 
 
 ## Implementing Virtual fields. 
@@ -130,8 +125,8 @@ import com.venky.core.date.DateUtils;
 import com.venky.swf.db.table.Record;
 
 public class BugImpl extends ModelImpl<Bug> {  //Note you don't have to implement Bug as the methods on Bug are invoked via Reflection on this Invocation handler.
-        public BugImpl(Class<Bug> bugClass, Record record){ // This needed so that any extended model of Bug could also use the same implementation.
-                super(bugClass,record);
+        public BugImpl(Bug bug){ 
+                super(bug);
         }
 
         //A system managed timestamp column, "created_at" is available on every Succinct model, we would use it to compute the age of a bug.
@@ -144,8 +139,6 @@ public class BugImpl extends ModelImpl<Bug> {  //Note you don't have to implemen
 ```
 
 Thats it! Now you should start seeing this computed column in the UI.
-
-
 
 
   [swf_properties]: https://raw.github.com/wiki/venkatramanm/swf-all/tutorials/common/contacts/src/main/resources/config/swf.properties 

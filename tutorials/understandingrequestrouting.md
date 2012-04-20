@@ -16,16 +16,16 @@ Having identified the controller\_path\_element, _Succinct_ instantiates the con
 <u>The above logic is illustrated with some examples below:</u>
 <table>
         <tr><th>url</th><th>Priority</th><th>Controller</th><th>Action</th><th>Parameter</th></tr>
-	<tr><td>/</td><td>1</td><td>AppController</td><td>index()</td><td>none</td></tr>
+	<tr><td>/</td><td>1</td><td>Controller</td><td>index()</td><td>none</td></tr>
 	<tr><td>/x</td><td>1</td><td>XController</td><td>index()</td><td>none</td></tr>
-	<tr><td>  </td><td>2</td><td>AppController</td><td>x()</td><td>none</td></tr>
+	<tr><td>  </td><td>2</td><td>Controller</td><td>x()</td><td>none</td></tr>
 	<tr><td>/x/y</td><td>1</td><td>YController</td><td>index()</td><td>none</td></tr>
 	<tr><td>    </td><td>2</td><td>XController</td><td>y()</td><td>none</td></tr>
-	<tr><td>    </td><td>3</td><td>AppController</td><td>x(String)</td><td>y</td></tr>
+	<tr><td>    </td><td>3</td><td>Controller</td><td>x(String)</td><td>y</td></tr>
 	<tr><td>/x/y/z</td><td>1</td><td>ZController</td><td>index()</td><td>none</td></tr>
 	<tr><td>    </td><td>2</td><td>YController</td><td>z()</td><td>none</td></tr>
 	<tr><td>    </td><td>3</td><td>XController</td><td>y(String)</td><td>z</td></tr>
-	<tr><td>    </td><td>4</td><td>AppController</td><td>x(String)</td><td>y</td></tr>
+	<tr><td>    </td><td>4</td><td>Controller</td><td>x(String)</td><td>y</td></tr>
 </table>
 
 ## Generic controller classes
