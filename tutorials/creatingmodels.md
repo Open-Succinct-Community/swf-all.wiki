@@ -53,7 +53,6 @@ The following annotations are available to be used on column getters.
 
 <tr><td>@PARTICIPANT</td><td>To indicate if the column represents a particpant in a transactional entity. It is used for security purposes</td></tr>
 
-<tr><td>@Mandatory</td><td>To ensure that a field marked mandatory is not left blank</td></tr>
 <tr><td>@Enumeration("comma separated values")</td> <td>To validate if the column value is one the enumerated values</td></tr>
 <tr><td>@ExactLength(integer)</td> <td>To validate if the column value is of length specified</td></tr>
 <tr><td>@MaxLength(integer)</td> <td>To validate if the column value if of shorter length than the one specified</td></tr>

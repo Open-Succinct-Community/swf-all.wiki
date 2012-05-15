@@ -1,12 +1,12 @@
 # Performing CRUD operations on model *M* 
 ### Create a new record 
-    M m = Database.getInstance().getTable(M.class).newRecord();
+    M m = Database.getTable(M.class).newRecord();
     //Call some setters on m.
     m.save();
 
 
 ### Reading a record with id(:id) 
-    M m = Database.getInstance().getTable(M.class).get(:id); 
+    M m = Database.getTable(M.class).get(:id); 
 
 
 ### Reading multiple records for a where clause. 
