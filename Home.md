@@ -12,3 +12,6 @@ A web framework that allows web developers to develop simple applications withou
 * [Understanding Request Routing](wiki/understandingrequestrouting)
 * [Access Control](wiki/accesscontrol)
 
+## News. 
+
+*[1.8 Released](wiki/1.8)
