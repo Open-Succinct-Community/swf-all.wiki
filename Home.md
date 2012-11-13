@@ -14,4 +14,4 @@ A web framework that allows web developers to develop simple applications withou
 
 ## News. 
 
-*[1.8 Released](wiki/1.8)
+* [1.8 Released](wiki/1.8)
