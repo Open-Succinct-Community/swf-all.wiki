@@ -1,7 +1,7 @@
-# Reverse Engineering: 
+##  Reverse Engineering: 
   Support for generation of models from db with automatic generation of getters for parent/reference Models. 
 
-# SWF Core. 
+## SWF Core. 
   1. Support for Adding entities to application menu via @MENU("MenuItem") annotation.
   2. Some columns may be annotated with @UNIQUE_KEY to indicate that the table's records may be uniquely referred via these columns in place of ID Column. While no validation on uniqueness is currently made. It is used primarily while exporting tables into xls to avoid exporting generated ids an using more stable unique keys to have portable exports. 
 
