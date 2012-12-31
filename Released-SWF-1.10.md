@@ -28,13 +28,13 @@ Mails can be sent to any app user as succinctly as user.sendMail(subject,text). 
 ## Core Enhancements 
 1. Columns marked @UniqueKey are validated for uniqueness. ( a to-do from 1.8 release completed) 
 2. Added ability to integrate with succcinct applications using restful web services ( with XML and JSON formats). 
-    o Standard model controller actions are automatically available as restful apis. 
-    o Before being able to call the apis, a user who needs api support would get an api key generated for himself  and decide what protocol one would use for the integration. Succint currently supports  "application/xml" and "application/json" as the api protocols. 
-    o An example to get list of users would look like 
+  * Standard model controller actions are automatically available as restful apis. 
+  * Before being able to call the apis, a user who needs api support would get an api key generated for himself  and decide what protocol one would use for the integration. Succinct currently supports  "application/xml" and "application/json" as the api protocols. 
+  * An example to get list of users would look like 
       * curl "http://host:port/users" -H "ApiKey: <something like 7fda67fd128c77933e13db7fe59f0bf5ee69470f>" -H "ApiProtocol: application/xml"
-    o An example to get a particular user's detail, 
+  * An example to get a particular user's detail, 
       * curl "http://host:port/users/show/:id" -H "ApiKey: <something like 7fda67fd128c77933e13db7fe59f0bf5ee69470f>" -H "ApiProtocol: application/xml" 
-    o An example to save an email against user "guest" you would need to call user_emails/save as follows: 
+  * An example to save an email against user "guest" you would need to call user_emails/save as follows: 
       * curl "http://host:port/user_emails/save" -H "ApiKey: <something like 7fda67fd128c77933e13db7fe59f0bf5ee69470f>" -H "ApiProtocol: application/xml"  -d "<UserEmails><UserEmail Email="guest@abc.com"><User Name="guest"/></UserEmail></UserEmails>"
       
 
