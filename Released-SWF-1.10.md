@@ -26,7 +26,8 @@ Mails can be sent to any app user as succinctly as user.sendMail(subject,text). 
 
 
 ## Core Enhancements 
-1. Columns marked @UniqueKey are validated for uniqueness. ( a to-do from 1.8 release completed) 
+1. All Columns marked @UniqueKey are validated for uniqueness as a composite key. 
+   A Model can have multiple Composite unique keys. A field can be annotated @UniqueKey("K1,K2...") to denote all composite keys to which it belongs. When no parameters are passed to @UniqueKey the value "DEFAULT" is assumed. 
 2. Added ability to integrate with succcinct applications using restful web services ( with XML and JSON formats). 
   * Standard model controller actions are automatically available as restful apis. 
   * Before being able to call the apis, a user who needs api support would get an api key generated for himself  and decide what protocol one would use for the integration. Succinct currently supports  "application/xml" and "application/json" as the api protocols. 
