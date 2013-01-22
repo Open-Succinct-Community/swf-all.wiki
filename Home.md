@@ -14,5 +14,6 @@ A web framework that allows web developers to develop simple applications withou
 
 ## News. 
 
+* [1.11 Released](wiki/Released-SWF-1.11)
 * [1.10 Released](wiki/Released-SWF-1.10)
 * [1.8 Released](wiki/Released-SWF-1.8)

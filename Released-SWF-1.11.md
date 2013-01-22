@@ -9,3 +9,7 @@
 ## New Wiki Plugin.
 A new plugin swf-plugin-wiki now made available, can be used by Succint app developers to release their online application documentation as part of their application. This plugin is built on top of a very elegant markdown processor [pegdown](http://pegdown.org).
 
+## Core
+Numeric fields whose values are constrained within a range can be automatically validated by annotating such fields by @IntegerRange or @NumericRange annotation. 
+
+
