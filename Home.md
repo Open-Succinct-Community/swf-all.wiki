@@ -1,3 +1,3 @@
 # Succint web framework 
 
-The Succinct Wiki is now hosted [here](www.succinct.in)
+The Succinct Wiki is now hosted [here](http://www.succinct.in)
